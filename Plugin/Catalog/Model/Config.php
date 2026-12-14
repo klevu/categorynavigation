@@ -14,6 +14,7 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Registry;
 use Magento\Framework\View\Element\Template as TemplateOverride;
 use Magento\Store\Model\StoreManagerInterface;
+use Psr\Log\LoggerInterface;
 use Klevu\Categorynavigation\Constants;
 
 /**
@@ -53,6 +54,10 @@ class Config
      * @var Registry|mixed
      */
     private $registry;
+    /**
+     * @var LoggerInterface
+     */
+    private $logger;
 
     /**
      * Config constructor.
@@ -62,6 +67,7 @@ class Config
      * @param TemplateOverride $templateOverride
      * @param Klevu_SearchConfigHelper|null $klevuSearchConfigHelper
      * @param Registry|null $registry
+     * @param LoggerInterface|null $logger
      */
     public function __construct(
         StoreManagerInterface     $storeManager,
@@ -69,7 +75,8 @@ class Config
         KlevuCatData              $searchHelper,
         TemplateOverride          $templateOverride,
         ?Klevu_SearchConfigHelper $klevuSearchConfigHelper = null,
-        ?Registry                 $registry = null
+        ?Registry                 $registry = null,
+        ?LoggerInterface          $logger = null
     )
     {
         $this->_storeManager = $storeManager;
@@ -77,6 +84,7 @@ class Config
         $this->_searchHelper = $searchHelper;
         $this->_templateOverride = $templateOverride;
         $this->registry = $registry ?: ObjectManager::getInstance()->get(Registry::class);
+        $this->logger = $logger ?: ObjectManager::getInstance()->get(LoggerInterface::class);
         $this->klevuSearchConfigHelper = $klevuSearchConfigHelper ?: ObjectManager::getInstance()->get(Klevu_SearchConfigHelper::class);
     }
 
